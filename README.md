@@ -14,8 +14,8 @@
 ## 数据来源
 
 - **急诊：** 魁北克 MSSS 每小时开放数据，经 Données Québec 的 CKAN DataStore 镜像读取。邮编定位完全离线：`cloudfunctions/erData/fsa.js` 内置全国约 1,650 个 FSA（邮编前三位）的代表点（数据来源 GeoNames，CC BY 4.0），不调用任何地理编码服务。
-- **象棋：** FQE 官网公开会员页（fqechecs.qc.ca）。象棋 tab 只做 FQE 是有意为之 — chess-math.org（CMA）从腾讯云出口不可达。
-- **网球：** Tennis Québec 公开赛事站（tq.tournamentsoftware.com）。该站 TLS 证书链在腾讯云出口校验失败，`tennisData` 仅在证书链错误时降级为不校验证书重试，且只用于这个公开只读数据源。
+- **象棋：** FQE 官网公开会员页（fqechecs.qc.ca）。
+- **网球：** Tennis Québec 公开赛事站（tq.tournamentsoftware.com）。
 - **罚单：** 官网查询有 invisible reCAPTCHA，小程序内代查不可行；本 tab 是本地记录工具，带 9 位单号的 Luhn 校验、一键复制官网链接和一键拨打市政法院电话。
 
 ## 部署步骤
@@ -26,13 +26,8 @@
 2. 用微信开发者工具导入本文件夹，把 `project.config.json` 里的 AppID 改成你的（公开版里是占位值 `touristappid`）。
 3. 开通云开发并新建一个云环境（代码默认用你的默认环境；要指定环境改根目录 `config.js` 的 `CLOUD_ENV`）。
 4. 部署 `cloudfunctions/` 里的三个云函数（逐个右键 → 上传并部署：云端安装依赖），然后到云开发控制台把每个函数的**超时时间改到 60 秒** — 象棋和网球云函数每次查询要抓取并解析多个页面。
-5. 编译预览。急诊 tab 不部署也能看：把 `pages/er/config.js` 的 `DEMO_MODE` 改为 `true`，显示内置示例快照。
+5. 编译预览。
 
-注意事项：
-
-- 一个 AppID 只能对应一套代码包 — 这正是四个工具合并在一个项目里的原因。
-- 正式提交审核前，在后台「用户隐私保护指引」里声明位置信息收集（急诊 tab 用 `wx.getLocation`）；个人主体小程序不能选医疗类目。
-- 本公开版已脱敏：没有预置选手、没有默认查询、象棋/网球 tab 没有演示快照，打开是空界面加一句提示。
 
 ## 项目结构
 
