@@ -1,0 +1,5 @@
+page {
+  background: #f6f7f9;
+  color: #1a1a1a;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}

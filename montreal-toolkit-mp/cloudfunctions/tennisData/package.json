@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Tennis Québec 选手查询云函数：抓取 tq.tournamentsoftware.com 的选手搜索、档案、排名、比赛与交手记录页并解析","main":"index.js","name":"tennisData","version":"1.0.0"}

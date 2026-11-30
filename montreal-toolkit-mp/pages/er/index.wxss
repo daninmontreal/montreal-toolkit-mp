@@ -1,0 +1,44 @@
+.wrap { padding: 16px; }
+.bar { display: flex; gap: 8px; }
+.postal {
+  flex: 1; min-width: 0; height: 44px; font-size: 16px; padding: 0 10px;
+  background: #fff; border: 1px solid #bbb; border-radius: 8px; box-sizing: border-box;
+}
+.go {
+  flex: none; width: 84px; height: 44px; line-height: 44px; margin: 0; padding: 0;
+  font-size: 15px; background: #1450a0; color: #fff; border-radius: 8px;
+}
+.go::after { border: none; }
+.segrow { margin-top: 8px; }
+.seg { display: inline-flex; border: 1px solid #bbb; border-radius: 8px; overflow: hidden; }
+.seg-btn { font-size: 15px; padding: 9px 24px; background: #fff; color: #1a1a1a; }
+.seg-btn.on { background: #1450a0; color: #fff; }
+.locrow { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+.locbtn {
+  margin: 0; padding: 0 14px; height: 34px; line-height: 34px; font-size: 13px;
+  background: #fff; color: #1450a0; border: 1px solid #1450a0; border-radius: 8px;
+}
+.locbtn::after { border: none; }
+.origin { color: #666; font-size: 12px; }
+.meta { color: #666; font-size: 12px; margin: 10px 2px 2px; }
+.err { color: #c62f2f; font-size: 13px; margin: 10px 2px; line-height: 1.5; }
+.card {
+  background: #fff; border-radius: 10px; padding: 12px 14px; margin: 8px 0;
+  display: flex; gap: 12px; align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+.occ {
+  font-size: 20px; font-weight: 700; min-width: 66px; text-align: center;
+  border-radius: 8px; padding: 8px 0; color: #fff;
+}
+.g { background: #2e9e5b; } .y { background: #d9a400; }
+.o { background: #e06c1f; } .r { background: #c62f2f; } .n { background: #999; }
+.main { flex: 1; min-width: 0; }
+.nm { font-weight: 600; font-size: 14px; }
+.tag {
+  font-size: 10px; background: #fde9f0; color: #a01450;
+  border-radius: 4px; padding: 1px 5px; margin-left: 6px;
+}
+.sub { color: #555; font-size: 12px; margin-top: 3px; }
+.dist { color: #1450a0; font-weight: 600; white-space: nowrap; }
+.footer { color: #888; font-size: 11px; margin: 18px 2px; line-height: 1.6; }

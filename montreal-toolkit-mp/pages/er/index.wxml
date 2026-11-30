@@ -1,0 +1,32 @@
+<view class="wrap">
+  <view class="bar">
+    <input class="postal" placeholder="输入邮编" value="{{postal}}"
+           bindinput="onPostalInput" maxlength="7" confirm-type="search" bindconfirm="search" />
+    <button class="go" bindtap="search" loading="{{loading}}">查询</button>
+  </view>
+  <view class="segrow">
+    <view class="seg">
+      <view class="seg-btn {{mode === 'adult' ? 'on' : ''}}" data-mode="adult" bindtap="setMode">成人</view>
+      <view class="seg-btn {{mode === 'child' ? 'on' : ''}}" data-mode="child" bindtap="setMode">儿童</view>
+    </view>
+  </view>
+  <view class="locrow">
+    <button class="locbtn" bindtap="onLocateTap">📍 用当前位置</button>
+    <text class="origin" wx:if="{{originText}}">按「{{originText}}」的距离排序</text>
+  </view>
+
+  <view class="meta" wx:if="{{meta}}">{{meta}}</view>
+  <view class="err" wx:if="{{err}}">{{err}}</view>
+
+  <view class="card" wx:for="{{list}}" wx:key="permit">
+    <view class="occ {{item.occClass}}">{{item.occText}}</view>
+    <view class="main">
+      <view class="nm">{{item.name}}<text class="tag" wx:if="{{item.kind === 'pediatric'}}">儿童专科</text></view>
+      <view class="sub" wx:if="{{item.occupancy !== null}}">等待接收 {{item.waitingText}} 人 · 在场 {{item.presentText}} 人 · 昨日平均 {{item.avgText}}</view>
+      <view class="sub" wx:else>数据暂缺（官方注明该区域数据不可用）</view>
+    </view>
+    <view class="dist">{{item.distance_km}} km</view>
+  </view>
+
+  <view class="footer">数据来源：MSSS / Données Québec（CC-BY 4.0），官方每小时更新一次，本页每 5 分钟自动刷新。占用率 = 已占用担架 ÷ 功能担架。危急情况请直接拨打 911。</view>
+</view>

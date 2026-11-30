@@ -1,0 +1,91 @@
+<view class="wrap">
+  <view class="card">
+    <view class="bar">
+      <input class="id-in" placeholder="选手姓名或会员号，如 Alex Tremblay 或 12345678" value="{{qInput}}"
+             confirm-type="search" bindinput="onQInput" bindconfirm="onQueryTap" />
+      <button class="go" bindtap="onQueryTap" loading="{{loading}}">查询</button>
+    </view>
+    <view class="status err" wx:if="{{statusErr}}">{{status}}</view>
+    <view class="status" wx:elif="{{status}}">{{status}}</view>
+    <view class="cand" wx:for="{{candidates}}" wx:key="guid" data-guid="{{item.guid}}" bindtap="onCandTap">
+      <view class="cand-name">{{item.name}}</view>
+      <view class="cand-sub">会员号 {{item.memberId}}<text wx:if="{{item.club}}"> · {{item.club}}</text></view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{showPlayer}}">
+    <view class="pname">{{pName}}</view>
+    <view class="pmeta">{{pMeta}}</view>
+    <view class="stats">
+      <view class="stat rank" wx:for="{{rankChips}}" wx:key="label">{{item.label}} <text class="stat-v">{{item.value}}</text></view>
+    </view>
+    <view class="stats">
+      <view class="stat" wx:for="{{statChips}}" wx:key="label">{{item.label}} <text class="stat-v">{{item.value}}</text></view>
+    </view>
+    <view class="formrow" wx:if="{{formDots.length}}">
+      <text class="formlabel">近况</text>
+      <text class="formdot {{item.cls}}" wx:for="{{formDots}}" wx:key="idx">{{item.res}}</text>
+    </view>
+    <view class="titles" wx:if="{{titleLines.length}}">
+      <view class="formlabel">冠军 / 决赛</view>
+      <view class="titleline" wx:for="{{titleLines}}" wx:key="idx">{{item.text}}</view>
+    </view>
+    <view class="note" wx:if="{{note}}">{{note}}</view>
+  </view>
+
+  <view class="card" wx:if="{{showPlayer}}">
+    <view class="card-title">交手记录</view>
+    <view class="bar">
+      <input class="id-in" placeholder="对手姓名或会员号" value="{{h2hInput}}"
+             confirm-type="search" bindinput="onH2hInput" bindconfirm="onH2HTap" />
+      <button class="mini" bindtap="onH2HTap">查询</button>
+    </view>
+    <view class="cand" wx:for="{{h2hCandidates}}" wx:key="guid" data-guid="{{item.guid}}" bindtap="onH2hCandTap">
+      <view class="cand-name">{{item.name}}</view>
+      <view class="cand-sub">会员号 {{item.memberId}}<text wx:if="{{item.club}}"> · {{item.club}}</text></view>
+    </view>
+    <view class="meet" wx:if="{{h2hHead}}">{{h2hHead}}</view>
+    <view class="note" wx:if="{{h2hNote}}">{{h2hNote}}</view>
+    <view class="mrow" wx:for="{{h2hLines}}" wx:key="idx">
+      <text class="badge {{item.cls}}">{{item.word}}</text>
+      <view class="mrow-main">
+        <view class="mrow-top">{{item.opp}}<text class="mscore" wx:if="{{item.score}}">　{{item.score}}</text></view>
+        <view class="mrow-meta">{{item.meta}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{freqRows.length}}">
+    <view class="card-title">对阵表（全部对手，点一行看交手记录）</view>
+    <view class="freq" wx:for="{{freqRows}}" wx:key="name" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onFreqTap">
+      <view class="freq-top"><text class="freq-name">{{item.name}}</text></view>
+      <view class="freq-rec">{{item.n}} 次 · {{item.record}}</view>
+    </view>
+    <view class="more" wx:if="{{freqMore}}" bindtap="onMoreFreq">再显示 30 个对手（还剩 {{freqMore}} 个）</view>
+  </view>
+
+  <view class="card" wx:if="{{showList}}">
+    <view class="card-title">比赛记录</view>
+    <view class="bar">
+      <input class="id-in" placeholder="年份筛选（留空 = 全部，如 2026）" value="{{yearInput}}"
+             type="number" confirm-type="done" bindinput="onYearInput" bindconfirm="onYearApply" />
+      <button class="mini" bindtap="onYearApply">筛选</button>
+    </view>
+    <view class="status">{{listHead}}</view>
+    <view class="grp" wx:for="{{tournGroups}}" wx:key="key">
+      <view class="grp-title">{{item.title}}</view>
+      <view class="grp-meta">{{item.meta}}</view>
+      <view class="mrow" wx:for="{{item.matches}}" wx:for-item="m" wx:key="idx">
+        <text class="badge {{m.cls}}">{{m.word}}</text>
+        <view class="mrow-main">
+          <view class="mrow-top"><text class="opp" data-id="{{m.oppId}}" data-name="{{m.opp}}" bindtap="onOppTap">{{m.opp}}</text><text class="mscore" wx:if="{{m.score}}">　{{m.score}}</text></view>
+          <view class="mrow-meta">{{m.meta}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="more" wx:if="{{tournMore}}" bindtap="onMoreTourn">再显示 10 个赛事（还剩 {{tournMore}} 个）</view>
+    <view class="status" wx:if="{{!tournGroups.length}}">该年份没有比赛记录</view>
+  </view>
+
+  <view class="footer">数据来源：Tennis Québec（tq.tournamentsoftware.com），查询时实时抓取；同一选手 10 分钟内重复查询走云端缓存。无比分的场次为弃权/轮空，胜负统计按网站官方口径不计入。</view>
+</view>

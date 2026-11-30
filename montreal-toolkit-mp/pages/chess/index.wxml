@@ -1,0 +1,83 @@
+<view class="wrap">
+  <view class="card">
+    <view class="bar">
+      <input class="id-in" placeholder="会员号或姓名（如 Tremblay 或 123456）" value="{{playerIdInput}}"
+             confirm-type="search" bindinput="onIdInput" bindconfirm="onQueryTap" />
+      <button class="go" bindtap="onQueryTap" loading="{{loading}}">查询</button>
+    </view>
+    <view class="bar">
+      <input class="id-in" placeholder="年份筛选（留空 = 全部，如 2026）" value="{{yearInput}}"
+             type="number" confirm-type="done" bindinput="onYearInput" bindconfirm="onYearApply" />
+      <button class="mini" bindtap="onYearApply">筛选</button>
+    </view>
+    <view class="status err" wx:if="{{statusErr}}">{{status}}</view>
+    <view class="status" wx:elif="{{status}}">{{status}}</view>
+    <view class="status" wx:if="{{loading}}">正在抓取数据，比赛多的棋手要等一会儿…</view>
+  </view>
+
+  <view class="card" wx:if="{{showCandidates}}">
+    <view class="card-title">选择棋手</view>
+    <view class="cand" wx:for="{{candidates}}" wx:key="matricule" data-id="{{item.matricule}}" bindtap="onCandidateTap">
+      <view class="cand-name">{{item.name}}</view>
+      <view class="cand-sub">FQE {{item.matricule}}<text wx:if="{{item.sub}}"> · {{item.sub}}</text></view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{showPlayer}}">
+    <view class="pname">{{pName}}</view>
+    <view class="pmeta">{{pMeta}}</view>
+    <view class="stats">
+      <view class="stat" wx:for="{{stats}}" wx:key="label">{{item.label}} <text class="stat-v">{{item.value}}</text></view>
+    </view>
+    <view class="note" wx:if="{{fqeNote}}">{{fqeNote}}</view>
+  </view>
+
+  <view class="card" wx:if="{{showTourn}}">
+    <view class="card-title">比赛列表</view>
+    <view class="status">{{tournHead}}</view>
+    <view class="trow" wx:for="{{tournRows}}" wx:key="key" data-key="{{item.key}}" bindtap="onToggleRow">
+      <view class="trow-main">
+        <text class="tdate">{{item.date}}</text>
+        <text class="ttitle">{{item.title}}</text>
+      </view>
+      <view class="trow-sub" wx:if="{{item.subLine}}">{{item.subLine}}</view>
+      <view class="rounds" wx:if="{{expandedKey === item.key}}">
+        <view class="round" wx:for="{{item.rounds}}" wx:for-item="g" wx:key="round">{{g.pre}} <text class="{{g.cls}}" wx:if="{{g.word}}">{{g.word}}</text> {{g.rest}}</view>
+        <view class="round mut" wx:if="{{!item.rounds.length}}">该场详情未能加载</view>
+      </view>
+    </view>
+    <view class="more" wx:if="{{tournMore}}" bindtap="onMoreTourn">再显示 20 场（还剩 {{tournMore}} 场）</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">交手记录</view>
+    <view class="bar">
+      <input class="id-in" placeholder="对手姓名或 FQE 会员号" value="{{oppInput}}"
+             confirm-type="search" bindinput="onOppInput" bindconfirm="onH2H" />
+      <button class="mini" bindtap="onH2H">查询</button>
+    </view>
+    <view class="cand" wx:for="{{h2hCandidates}}" wx:key="idx" data-key="{{item.key}}" data-matricule="{{item.matricule}}" bindtap="onH2hCandTap">
+      <view class="cand-name">{{item.name}}</view>
+      <view class="cand-sub">{{item.sub}}</view>
+    </view>
+    <view class="meet" wx:if="{{h2hHead}}">{{h2hHead}}</view>
+    <view class="meet-line" wx:for="{{h2hLines}}" wx:key="idx">
+      <text>{{item.date}} · {{item.title}} · 第 {{item.round}} 轮 </text><text class="{{item.cls}}">{{item.word}}</text>
+    </view>
+    <view class="oppfqe" wx:if="{{showOppFqeBtn}}">
+      <button class="mini" bindtap="onOppFqe">查该对手的 FQE 等级分</button>
+      <text class="note">{{oppFqeText}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{showFreq}}">
+    <view class="card-title">对阵表（全部对手，点一行看交手记录）</view>
+    <view class="freq" wx:for="{{freqRows}}" wx:key="key" data-key="{{item.key}}" bindtap="onFreqTap">
+      <view class="freq-top"><text class="freq-name">{{item.name}}</text><text class="mut">（{{item.idsText}}）</text></view>
+      <view class="freq-rec">{{item.n}} 局 · {{item.record}}</view>
+    </view>
+    <view class="more" wx:if="{{freqMore}}" bindtap="onMoreFreq">再显示 30 个对手（还剩 {{freqMore}} 个）</view>
+  </view>
+
+  <view class="footer">数据来源：FQE（fqechecs.qc.ca），查询时实时抓取；比赛记录分批加载，同一棋手 10 分钟内重复查询走云端缓存。</view>
+</view>

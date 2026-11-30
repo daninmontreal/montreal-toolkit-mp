@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"魁北克急诊查询云函数：拉取 MSSS 数据、邮编定位、按距离排序","main":"index.js","name":"erData","version":"1.0.0"}

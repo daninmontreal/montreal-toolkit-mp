@@ -1,0 +1,7 @@
+{
+  "dependencies": {},
+  "description": "CMA + FQE 棋手查询云函数：抓取 chess-math.org 与 fqechecs.qc.ca 的棋手页、比赛列表与成绩表，解析等级分与逐轮战绩",
+  "main": "index.js",
+  "name": "chessData",
+  "version": "1.0.0"
+}

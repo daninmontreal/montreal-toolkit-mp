@@ -1,0 +1,71 @@
+<view class="wrap">
+  <view class="card">
+    <view class="card-title">添加罚单</view>
+    <view class="frow">
+      <text class="flab">罚单号</text>
+      <input class="id-in" type="number" maxlength="9" placeholder="9 位数字" value="{{fNumber}}" bindinput="onNumberInput" />
+      <button class="mini scan" bindtap="onScan">扫码</button>
+    </view>
+    <view class="frow">
+      <text class="flab">再加一项</text>
+      <view class="seg {{fMode === 'plate' ? 'seg-on' : ''}}" data-mode="plate" bindtap="onModeTap">用车牌</view>
+      <view class="seg {{fMode === 'date' ? 'seg-on' : ''}}" data-mode="date" bindtap="onModeTap">用日期</view>
+    </view>
+    <view class="frow" wx:if="{{fMode === 'plate'}}">
+      <text class="flab">车牌号</text>
+      <input class="id-in" placeholder="如 ABC123" value="{{fPlate}}" bindinput="onPlateInput" />
+    </view>
+    <view class="frow" wx:if="{{fMode === 'date'}}">
+      <text class="flab">违章日期</text>
+      <picker class="fpick" mode="date" value="{{fDate}}" bindchange="onDateChange">
+        <view class="id-in">{{fDate}}</view>
+      </picker>
+    </view>
+    <button class="go wide" bindtap="onAdd">添加</button>
+    <view class="note">和官网查询一致:单号 + 车牌或日期,就够了。车牌记一次,以后自动带出。注意:这里只负责记单号,单号是否有效以官网查询结果为准。</view>
+  </view>
+
+  <view class="card" wx:if="{{open.length}}">
+    <view class="card-title">未处理({{open.length}})</view>
+    <view class="titem" wx:for="{{open}}" wx:key="id">
+      <view class="tnum">{{item.number}}</view>
+      <view class="tmeta">{{item.plate ? '车牌 ' + item.plate : '违章日期 ' + item.date}}</view>
+      <view class="tacts">
+        <button class="mini" data-number="{{item.number}}" bindtap="onCopy">复制单号</button>
+        <button class="mini" wx:if="{{item.plate}}" data-plate="{{item.plate}}" bindtap="onCopyPlate">复制车牌</button>
+        <button class="mini" data-id="{{item.id}}" bindtap="onToggleDone">标记已处理</button>
+        <button class="mini danger" data-id="{{item.id}}" bindtap="onDelete">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{doneList.length}}">
+    <view class="card-title">已处理</view>
+    <view class="titem dim" wx:for="{{doneList}}" wx:key="id">
+      <view class="tnum">{{item.number}}</view>
+      <view class="tmeta">{{item.plate ? '车牌 ' + item.plate : '违章日期 ' + item.date}}</view>
+      <view class="tacts">
+        <button class="mini" data-number="{{item.number}}" bindtap="onCopy">复制单号</button>
+        <button class="mini" wx:if="{{item.plate}}" data-plate="{{item.plate}}" bindtap="onCopyPlate">复制车牌</button>
+        <button class="mini" data-id="{{item.id}}" bindtap="onToggleDone">恢复未处理</button>
+        <button class="mini danger" data-id="{{item.id}}" bindtap="onDelete">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!open.length && !doneList.length}}">
+    <view class="note">还没有记录。收到罚单后把单号填进来,要查、要缴时一键复制单号去官网就行。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">查询 / 缴费</view>
+    <view class="note">官网查询要过验证码,小程序里代查不了。复制单号后到官网粘贴,再填车牌号或违章日期即可查到详情并缴费。收到单后 30 天内要缴纳或申诉,逾期会加费用。</view>
+    <view class="tacts">
+      <button class="mini" bindtap="onCopyUrl">复制官网地址</button>
+      <button class="mini" bindtap="onCallCourt">打市政法院 514-872-2964</button>
+    </view>
+    <view class="note">注意:缴清 = 认罪,交通罚单可能扣分;要申诉请在 30 天内提交不认罪答辩。</view>
+  </view>
+
+  <view class="footer">罚单数据只保存在这台手机本地,不上传任何服务器。</view>
+</view>
